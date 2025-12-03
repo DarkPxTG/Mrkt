@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت Koopran Kala</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --dk-red: #ef394e;
+            --dk-dark: #1f2937;
+            --dk-light-bg: #f7f7f7;
+            --dk-text: #3f4064;
+        }
+
+        body { margin: 0; font-family: 'Vazirmatn', sans-serif; background: var(--dk-light-bg); display: flex; min-height: 100vh; color: var(--dk-text); }
+        
+        /* Sidebar - Professional Dark Theme */
+        aside {
+            width: 250px; background: var(--dk-dark); color: white; display: flex; flex-direction: column;
+            padding: 20px 0; box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        aside h2 { margin-bottom: 30px; text-align: center; color: var(--dk-red); font-weight: 900; font-size: 22px; }
+        .menu-item { padding: 15px 20px; border-radius: 0; margin-bottom: 5px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; }
+        .menu-item:hover, .menu-item.active { background: #374151; border-right: 5px solid var(--dk-red); }
+        .menu-item i { margin-left: 10px; font-size: 20px; }
+        
+        /* Main Content */
+        main { flex: 1; padding: 30px; overflow-y: auto; }
+        h1 { margin-bottom: 30px; color: #111827; }
+        
+        /* Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card h3 { font-size: 13px; color: #6b7280; margin-bottom: 10px; }
+        .card .val { font-size: 28px; font-weight: bold; color: #111827; }
+
+        /* Table */
+        .table-container { background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        th { background: var(--dk-light-bg); padding: 15px; font-size: 13px; color: #4b5563; border-bottom: 2px solid #e5e7eb; }
+        td { padding: 15px; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+        
+        /* Status Badges */
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; display: inline-block; }
+        .badge-pending { background: #fff7ed; color: #c2410c; }
+        .badge-approved { background: #f0fdf4; color: #15803d; }
+        .badge-rejected { background: #fef2f2; color: #991b1b; }
+
+        /* Buttons */
+        .btn-action { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; margin-left: 8px; color: white; transition: 0.3s; }
+        .btn-approve { background: #10b981; }
+        .btn-reject { background: #ef4444; }
+        .btn-action:hover { opacity: 0.8; }
+
+    </style>
+</head>
+<body>
+
+    <aside>
+        <h2>Koopran Admin</h2>
+        <div class="menu-item active"><i class="material-icons">dashboard</i>داشبورد</div>
+        <div class="menu-item"><i class="material-icons">shopping_bag</i>سفارشات</div>
+        <div class="menu-item"><i class="material-icons">person</i>کاربران</div>
+        <div class="menu-item"><i class="material-icons">settings</i>تنظیمات</div>
+    </aside>
+
+    <main>
+        <h1>داشبورد مدیریتی سفارشات</h1>
+        
+        <div class="stats-grid">
+            <div class="card">
+                <h3>تعداد کل سفارشات</h3>
+                <div class="val" id="total-orders">0</div>
+            </div>
+            <div class="card">
+                <h3>فروش خالص تایید شده</h3>
+                <div class="val" id="total-sales" style="color:#10b981;">0 تومان</div>
+            </div>
+            <div class="card">
+                <h3>در انتظار بررسی</h3>
+                <div class="val" id="pending-orders" style="color:#c2410c;">0</div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom:15px; color:var(--dk-text);">جدول سفارشات اخیر</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>شناسه سفارش</th>
+                        <th>ایمیل کاربر</th>
+                        <th>اقلام سفارش داده شده</th>
+                        <th>مبلغ کل (تومان)</th>
+                        <th>تاریخ ثبت</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table">
+                    <!-- Orders will load here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, query } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // ************** CONFIGURATION **************
+        const firebaseConfig = {
+            apiKey: "AIzaSyAxchyTNviRo9Fu0B8ar_wpWeIisdYfolI",
+            authDomain: "chat-c92db.firebaseapp.com",
+            projectId: "chat-c92db",
+            storageBucket: "chat-c92db.firebasestorage.app",
+            messagingSenderId: "1001733156664",
+            appId: "1:1001733156664:web:37601df09baa29cef01bcd",
+            measurementId: "G-T1FG1BW244"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- REALTIME LISTENER ---
+        // Note: For simplicity and to avoid requiring Firebase index creation, 
+        // we fetch all and sort/filter in JS. In a production environment, 'orderBy' is needed.
+        const ordersRef = collection(db, "orders");
+
+        onSnapshot(ordersRef, (snapshot) => {
+            const tableBody = document.getElementById('orders-table');
+            tableBody.innerHTML = '';
+            
+            let totalCount = 0;
+            let totalSales = 0;
+            let pendingCount = 0;
+
+            const orders = [];
+            snapshot.forEach(doc => {
+                orders.push({ id: doc.id, ...doc.data() });
+            });
+            
+            // Sort by creation date (newest first) in JS
+            orders.sort((a, b) => b.createdAt?.toMillis() - a.createdAt?.toMillis());
+
+
+            orders.forEach(order => {
+                totalCount++;
+                if(order.status === 'approved') totalSales += order.totalAmount;
+                if(order.status === 'pending') pendingCount++;
+
+                const itemsText = order.items.map(i => i.name).join('، ');
+                const orderIdShort = order.id.slice(0, 8); // Shortened ID for display
+                
+                let statusBadge = '';
+                let statusClass = '';
+                if(order.status === 'pending') { statusBadge = 'در انتظار'; statusClass = 'badge-pending'; }
+                else if(order.status === 'approved') { statusBadge = 'تایید شده'; statusClass = 'badge-approved'; }
+                else { statusBadge = 'لغو شده'; statusClass = 'badge-rejected'; }
+                
+                const date = order.createdAt ? new Date(order.createdAt.seconds * 1000).toLocaleDateString('fa-IR') : 'نامشخص';
+
+
+                const row = `
+                    <tr>
+                        <td style="font-family:monospace; font-size:12px;">${orderIdShort}...</td>
+                        <td>${order.userEmail}</td>
+                        <td title="${itemsText}">${itemsText.length > 30 ? itemsText.substring(0, 30) + '...' : itemsText}</td>
+                        <td style="font-weight: bold;">${order.totalAmount.toLocaleString()}</td>
+                        <td>${date}</td>
+                        <td><span class="badge ${statusClass}">${statusBadge}</span></td>
+                        <td>
+                            ${order.status === 'pending' ? `
+                                <button class="btn-action btn-approve" onclick="window.updateStatus('${order.id}', 'approved')">تایید</button>
+                                <button class="btn-action btn-reject" onclick="window.updateStatus('${order.id}', 'rejected')">لغو</button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+
+            // Update Stats
+            document.getElementById('total-orders').innerText = totalCount.toLocaleString();
+            document.getElementById('total-sales').innerText = totalSales.toLocaleString() + " تومان";
+            document.getElementById('pending-orders').innerText = pendingCount.toLocaleString();
+        });
+
+        // --- ADMIN ACTIONS ---
+        window.updateStatus = async (docId, newStatus) => {
+            if(!confirm(`آیا مطمئن هستید که وضعیت سفارش ${docId.slice(0, 8)}... را به ${newStatus === 'approved' ? 'تایید شده' : 'لغو شده'} تغییر می‌دهید؟`)) return;
+            try {
+                const orderRef = doc(db, "orders", docId);
+                await updateDoc(orderRef, {
+                    status: newStatus
+                });
+            } catch (e) {
+                alert('خطا در به‌روزرسانی وضعیت: ' + e.message);
+            }
+        };
+
+    </script>
+</body>
+</html>

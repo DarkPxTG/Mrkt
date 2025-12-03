@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Koopran Kala | تجربه خرید آنلاین</title>
+    
+    <!-- فونت وزیر + آیکون‌های متریال -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        /* ================= VARIABLES & RESET ================= */
+        :root {
+            --dk-red: #ef394e;
+            --dk-bg: #f5f5f5;
+            --white: #ffffff;
+            --text-main: #3f4064;
+            --text-light: #81858b;
+            --border-color: #f0f0f1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dk-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-bottom: 60px; /* Space for bottom nav */
+            user-select: none;
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .flex { display: flex; align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .text-red { color: var(--dk-red); }
+        .font-bold { font-weight: 700; }
+        .rounded-lg { border-radius: 8px; }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+        /* ================= AUTH SCREEN (LOGIN) - DIGIKALA STYLE ================= */
+        #auth-screen {
+            position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+            background: white; z-index: 2000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 25px;
+        }
+        .auth-logo { width: 120px; margin-bottom: 40px; }
+        .auth-card {
+            width: 100%; max-width: 380px;
+            border: 1px solid #e0e0e2; padding: 30px; border-radius: 12px;
+        }
+        .auth-header { font-size: 20px; font-weight: bold; margin-bottom: 25px; color: #000; }
+        .auth-input {
+            width: 100%; padding: 14px; margin-bottom: 15px;
+            border: 1px solid #dcdcdc; border-radius: 8px; background: #f9f9f9;
+            font-size: 14px; outline: none; transition: 0.3s;
+        }
+        .auth-input:focus { border-color: var(--dk-red); background: white; }
+        
+        .btn-primary {
+            width: 100%; background: var(--dk-red); color: white;
+            padding: 14px; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+        }
+        .btn-link { 
+            width: 100%; background: none; color: var(--dk-red); border: none; 
+            padding: 10px; font-size: 14px; cursor: pointer; font-weight: 500;
+        }
+        .auth-note { font-size: 11px; color: #888; margin-top: 20px; line-height: 1.6; text-align: center; }
+
+        /* ================= MAIN APP HEADER - DIGIKALA STYLE ================= */
+        .app-header-main {
+            background: var(--white);
+            padding: 10px 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            position: sticky; top: 0; z-index: 500;
+        }
+        .top-row { margin-bottom: 10px; }
+        .logo-text { font-size: 20px; font-weight: 900; color: var(--dk-red); margin-left: 10px; }
+        
+        .address-box {
+            display: flex; align-items: center; color: var(--text-light); font-size: 11px;
+            cursor: pointer;
+        }
+        .address-box i { font-size: 18px; margin-left: 5px; }
+
+        .search-row { display: flex; align-items: center; }
+        .search-box {
+            flex: 1; background: var(--dk-bg); border-radius: 8px; padding: 0 10px;
+            height: 40px; display: flex; align-items: center; margin-left: 10px;
+        }
+        .search-box input {
+            border: none; background: transparent; width: 100%; outline: none;
+            font-size: 13px; color: #555; margin-right: 8px;
+        }
+
+        .icon-btn-group {
+            display: flex;
+            align-items: center;
+        }
+        .icon-btn-group button {
+            background: none; border: none; color: var(--text-main); font-size: 24px; cursor: pointer;
+            margin-right: 15px; position: relative;
+        }
+
+        /* ================= AMAZING OFFER - DIGIKALA STYLE ================= */
+        .amazing-zone { background: var(--dk-red); padding: 15px 0 20px 0; margin-top: 20px; }
+        .amazing-top { display: flex; justify-content: space-between; padding: 0 15px 15px; align-items: center; }
+        .amazing-logo { width: 80px; } /* Assuming you have a Koopran Kala amazing logo */
+        
+        .products-scroll {
+            display: flex; overflow-x: auto; padding: 0 15px;
+        }
+        .products-scroll::-webkit-scrollbar { display: none; }
+        
+        .prod-card {
+            background: white; min-width: 150px; margin-left: 10px; border-radius: 10px;
+            padding: 12px; display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        .prod-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 10px; }
+        .prod-title { font-size: 12px; text-align: right; height: 32px; overflow: hidden; color: #444; margin-bottom: 5px; width: 100%; }
+        .price-row { display: flex; justify-content: space-between; width: 100%; align-items: center; margin-top: 5px; }
+        .prod-price { font-weight: bold; font-size: 15px; color: #333; }
+        .old-price { font-size: 11px; color: #a1a3a8; text-decoration: line-through; }
+        .discount-badge { background: var(--dk-red); color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+        .add-to-cart { 
+            border: 1px solid #ef394e; color: #ef394e; background: white;
+            width: 100%; padding: 8px; border-radius: 8px; margin-top: 10px; font-size: 12px; font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* ================= BANNER ================= */
+        .banner-wrap { padding: 15px; }
+        .main-banner {
+            background: linear-gradient(135deg, #1f2937, #4b5563);
+            border-radius: 16px; height: 150px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: space-around;
+            color: white; padding: 0 20px;
+        }
+        .banner-content { z-index: 2; }
+        .banner-content h3 { font-size: 18px; margin-bottom: 5px; }
+        .banner-content p { font-size: 12px; }
+        .banner-image { position: absolute; right: 0; bottom: 0; width: 150px; opacity: 0.8; }
+
+        /* ================= BOTTOM NAV ================= */
+        .bottom-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; height: 60px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            display: flex; justify-content: space-around; align-items: center; z-index: 900;
+        }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; color: #81858b; font-size: 10px; }
+        .nav-btn i { font-size: 24px; margin-bottom: 4px; }
+        .nav-btn.active { color: var(--text-main); }
+        
+        .badge-count {
+            position: absolute; top: -5px; right: -5px; 
+            background: var(--dk-red); color: white; font-size: 10px; 
+            width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        }
+
+        /* ================= CART MODAL ================= */
+        #cart-modal {
+            position: fixed; bottom: -100%; left: 0; right: 0; height: 90vh;
+            background: white; border-top-left-radius: 20px; border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000; padding: 20px; display: flex; flex-direction: column;
+        }
+        #cart-modal.show { bottom: 0; }
+        .cart-modal-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; }
+        .cart-items-container { flex: 1; overflow-y: auto; padding: 0 10px; }
+        .cart-item-row { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .cart-footer { padding: 15px; border-top: 1px solid #eee; }
+        .pay-btn {
+            width: 100%; background: var(--dk-red); color: white;
+            padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 16px;
+        }
+        
+        /* Message Box */
+        #message-box {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 3000; max-width: 300px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MESSAGE/TOAST BOX -->
+    <div id="message-box" class="hidden">
+        <div id="message-text"></div>
+        <button onclick="document.getElementById('message-box').classList.add('hidden')" style="background:var(--dk-red); color:white; border:none; padding:8px 15px; border-radius:6px; margin-top:15px; cursor:pointer;">باشه</button>
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen">
+        <div class="logo-text">Koopran Kala</div>
+        <div class="auth-card">
+            <div class="auth-header">ورود | ثبت‌نام</div>
+            <input type="email" id="email" class="auth-input" placeholder="ایمیل (مثلا: test@gmail.com)">
+            <input type="password" id="password" class="auth-input" placeholder="رمز عبور">
+            
+            <button class="btn-primary" onclick="window.tryLogin()">ورود</button>
+            <button class="btn-link" onclick="window.tryRegister()">ثبت‌نام در Koopran Kala</button>
+
+            <p class="auth-note">با ورود یا ثبت نام، شما شرایط و قوانین استفاده از سرویس های Koopran Kala را می‌پذیرید.</p>
+            <div id="auth-error" style="color:var(--dk-red); font-size:12px; margin-top:10px; text-align:center;"></div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app-content" class="hidden">
+        
+        <!-- HEADER -->
+        <div class="app-header-main">
+            <div class="flex justify-between top-row">
+                <div class="flex">
+                    <span class="logo-text">Koopran Kala</span>
+                </div>
+                <div class="address-box">
+                    <i class="material-icons">location_on</i>
+                    <span>لطفاً شهر خود را انتخاب کنید</span>
+                </div>
+            </div>
+
+            <div class="search-row">
+                <div class="search-box">
+                    <i class="material-icons" style="color:#a1a3a8; font-size:20px;">search</i>
+                    <input type="text" placeholder="جستجو در هزاران محصول Koopran Kala">
+                </div>
+                <div class="icon-btn-group">
+                    <button>
+                        <i class="material-icons" style="font-size:20px;">account_circle</i>
+                    </button>
+                    <div style="width: 1px; height: 25px; background: #eee;"></div>
+                    <button onclick="window.toggleCart()">
+                        <i class="material-icons" style="font-size:20px;">shopping_cart</i>
+                        <span class="badge-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BANNER -->
+        <div class="banner-wrap">
+            <div class="main-banner">
+                <div class="banner-content">
+                    <h3>فروش ویژه محصولات دیجیتال</h3>
+                    <p>با ۲۰٪ تخفیف و ارسال رایگان</p>
+                    <button class="btn-primary" style="width: auto; padding: 8px 15px; margin-top: 15px; font-size: 12px;">مشاهده</button>
+                </div>
+                <!-- Placeholder Image for product style -->
+                <img src="https://cdn-icons-png.flaticon.com/512/8204/8204648.png" alt="Product" class="banner-image">
+            </div>
+        </div>
+
+        <!-- AMAZING -->
+        <div class="amazing-zone">
+            <div class="amazing-top">
+                <img src="https://www.digikala.com/statics/img/svg/amazing-typo.svg" class="amazing-logo">
+                <div style="color:white; font-weight:bold; font-size:14px;">05 : 33 : 12</div>
+            </div>
+            <div class="products-scroll" id="products-list">
+                <!-- Products Injected via JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="drag-handle"></div>
+        <div class="cart-modal-header">
+            <span>سبد خرید شما (<span id="cart-item-count-modal">0</span> کالا)</span>
+            <span onclick="window.toggleCart()" class="text-red" style="cursor: pointer;">بستن ✕</span>
+        </div>
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div class="flex justify-between" style="margin-bottom: 15px;">
+                <span>جمع کل خرید:</span>
+                <span class="font-bold prod-price" id="total-price">۰ تومان</span>
+            </div>
+            <button class="pay-btn" onclick="window.submitOrder()">تکمیل اطلاعات ارسال و پرداخت</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-bar">
+        <div class="nav-btn active">
+            <i class="material-icons">home</i>
+            <span>خانه</span>
+        </div>
+        <div class="nav-btn">
+            <i class="material-icons">category</i>
+            <span>دسته‌بندی</span>
+        </div>
+        <div class="nav-btn" onclick="window.toggleCart()">
+            <div style="position: relative;">
+                <i class="material-icons">shopping_cart</i>
+            </div>
+            <span>سبد خرید</span>
+        </div>
+        <div class="nav-btn">
+            <i class="material-icons">person</i>
+            <span>پروفایل</span>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // ************** CONFIGURATION **************
+        const firebaseConfig = {
+            apiKey: "AIzaSyAxchyTNviRo9Fu0B8ar_wpWeIisdYfolI",
+            authDomain: "chat-c92db.firebaseapp.com",
+            projectId: "chat-c92db",
+            storageBucket: "chat-c92db.firebasestorage.app",
+            messagingSenderId: "1001733156664",
+            appId: "1:1001733156664:web:37601df09baa29cef01bcd",
+            measurementId: "G-T1FG1BW244"
+        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- STATE ---
+        let currentUser = null;
+        let cart = [];
+        
+        // --- MOCK PRODUCTS ---
+        const products = [
+            { id: 1, name: "لپتاپ گیمینگ قدرتمند Core i9", price: 90000000, oldPrice: 100000000, discount: 10, img: "https://cdn-icons-png.flaticon.com/512/428/428001.png" },
+            { id: 2, name: "هدفون نویز کنسلینگ سونی 2024", price: 3500000, oldPrice: 4000000, discount: 12, img: "https://cdn-icons-png.flaticon.com/512/27/27105.png" },
+            { id: 3, name: "ساعت هوشمند اپل سری 9", price: 8000000, oldPrice: 9500000, discount: 15, img: "https://cdn-icons-png.flaticon.com/512/3661/3661391.png" },
+            { id: 4, name: "تبلت سامسونگ قلم‌دار", price: 15000000, oldPrice: 18000000, discount: 16, img: "https://cdn-icons-png.flaticon.com/512/5026/5026939.png" },
+        ];
+        
+        // --- UI UTILITY ---
+        function showMessage(message) {
+            document.getElementById('message-text').innerText = message;
+            document.getElementById('message-box').classList.remove('hidden');
+        }
+
+        function handleAuthError(error) {
+            let errorMessage = "خطای ناشناخته در فایربیس.";
+            switch (error.code) {
+                case 'auth/invalid-email':
+                    errorMessage = "فرمت ایمیل نامعتبر است.";
+                    break;
+                case 'auth/user-not-found':
+                case 'auth/wrong-password':
+                case 'auth/invalid-credential':
+                    errorMessage = "ایمیل یا رمز عبور اشتباه است.";
+                    break;
+                case 'auth/email-already-in-use':
+                    errorMessage = "این ایمیل قبلاً ثبت‌نام شده است. لطفاً وارد شوید.";
+                    break;
+                case 'auth/weak-password':
+                    errorMessage = "رمز عبور باید حداقل ۶ کاراکتر باشد.";
+                    break;
+                default:
+                    errorMessage = "خطا: " + error.message;
+            }
+            document.getElementById('auth-error').innerText = errorMessage;
+            console.error(error);
+        }
+
+        // --- AUTH LOGIC ---
+        window.tryLogin = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            document.getElementById('auth-error').innerText = ''; // Clear previous errors
+            
+            if (!email || !password) {
+                document.getElementById('auth-error').innerText = "لطفا ایمیل و رمز را وارد کنید.";
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                handleAuthError(error);
+            }
+        };
+
+        window.tryRegister = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            document.getElementById('auth-error').innerText = ''; // Clear previous errors
+            
+            if (!email || !password) {
+                document.getElementById('auth-error').innerText = "لطفا ایمیل و رمز را وارد کنید.";
+                return;
+            }
+
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                showMessage("ثبت نام موفق! حالا وارد شدید.");
+            } catch (error) {
+                handleAuthError(error);
+            }
+        };
+
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('app-content').classList.remove('hidden');
+                console.log("User logged in:", user.uid);
+            } else {
+                currentUser = null;
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('app-content').classList.add('hidden');
+                console.log("User logged out");
+            }
+        });
+
+        // --- APP LOGIC ---
+        
+        // Render Products
+        const prodContainer = document.getElementById('products-list');
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'prod-card';
+            card.innerHTML = `
+                <img src="${p.img}" class="prod-img">
+                <div class="prod-title">${p.name}</div>
+                <div class="price-row">
+                    <span class="discount-badge">${p.discount}%</span>
+                    <span class="old-price">${p.oldPrice.toLocaleString()}</span>
+                </div>
+                <div class="price-row">
+                    <span class="prod-price">${p.price.toLocaleString()}</span>
+                    <span>تومان</span>
+                </div>
+                <button class="add-to-cart" onclick="window.addToCart(${p.id})">افزودن به سبد</button>
+            `;
+            prodContainer.appendChild(card);
+        });
+
+        // Cart Functions
+        window.addToCart = (id) => {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            showMessage(`محصول ${product.name} به سبد اضافه شد.`);
+        };
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-item-count-modal').innerText = cart.length;
+            
+            const cartContainer = document.getElementById('cart-items-container');
+            cartContainer.innerHTML = '';
+            
+            let total = 0;
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div style="text-align:center; color:#81858b; margin-top:50px;">سبد خرید شما خالی است.</div>';
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    const row = document.createElement('div');
+                    row.className = 'cart-item-row';
+                    row.innerHTML = `
+                        <img src="${item.img}" style="width:40px; height:40px; margin-left:15px; border-radius: 6px;">
+                        <div style="flex:1;">
+                            <div style="font-size:13px; font-weight:bold; color:var(--text-main);">${item.name}</div>
+                            <div style="font-size:12px; color:var(--dk-red);">${item.price.toLocaleString()} تومان</div>
+                        </div>
+                        <button onclick="window.removeFromCart(${index})" style="color:var(--text-light); border:none; background:none; font-size: 18px; cursor: pointer;">✕</button>
+                    `;
+                    cartContainer.appendChild(row);
+                });
+            }
+            
+            document.getElementById('total-price').innerText = total.toLocaleString() + " تومان";
+        }
+
+        window.removeFromCart = (index) => {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        window.toggleCart = () => {
+            document.getElementById('cart-modal').classList.toggle('show');
+        }
+        
+        // Initial cart load
+        updateCartUI();
+
+
+        // --- SUBMIT ORDER (REAL FIREBASE) ---
+        window.submitOrder = async () => {
+            if (!currentUser) return showMessage('لطفاً ابتدا وارد حساب کاربری خود شوید.');
+            if (cart.length === 0) return showMessage('سبد خرید خالی است!');
+            
+            const btn = document.querySelector('.pay-btn');
+            btn.innerText = 'در حال ثبت سفارش...';
+            btn.disabled = true;
+
+            const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+
+            try {
+                await addDoc(collection(db, "orders"), {
+                    userId: currentUser.uid,
+                    userEmail: currentUser.email,
+                    items: cart.map(item => ({ name: item.name, price: item.price })), // Simplify cart data for database
+                    totalAmount: totalAmount,
+                    status: 'pending', // وضعیت اولیه: در انتظار بررسی
+                    createdAt: serverTimestamp()
+                });
+                
+                showMessage('سفارش شما با موفقیت ثبت شد و در انتظار بررسی است!');
+                cart = [];
+                updateCartUI();
+                window.toggleCart();
+            } catch (e) {
+                showMessage('خطا در ثبت سفارش: ' + e.message);
+            } finally {
+                btn.innerText = 'تکمیل اطلاعات ارسال و پرداخت';
+                btn.disabled = false;
+            }
+        };
+
+    </script>
+</body>
+</html>

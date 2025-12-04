@@ -2,327 +2,151 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Koopran Kala | تجربه خرید آنلاین</title>
-    
-    <!-- فونت وزیر + آیکون‌های متریال -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم مناظره زنده | Live Debate Platform</title>
+    <!-- Tailwind CSS CDN for modern and responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* ================= VARIABLES & RESET ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+        
+        /* Custom Tailwind Configuration */
         :root {
-            --dk-red: #ef394e;
-            --dk-bg: #f5f5f5;
-            --white: #ffffff;
-            --text-main: #3f4064;
-            --text-light: #81858b;
-            --border-color: #f0f0f1;
+            /* Define a dark, sophisticated theme */
+            --color-bg-primary: #0f172a; /* Slate 900 */
+            --color-bg-secondary: #1e293b; /* Slate 800 */
+            --color-text-light: #f1f5f9; /* Slate 100 */
+            --color-side-a: #0ea5e9; /* Sky 500 (Pro) */
+            --color-side-b: #f43f5e; /* Rose 500 (Con) */
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        
         body {
-            background-color: var(--dk-bg);
-            color: var(--text-main);
-            overflow-x: hidden;
-            padding-bottom: 60px; /* Space for bottom nav */
-            user-select: none;
-        }
-
-        /* Utility */
-        .hidden { display: none !important; }
-        .flex { display: flex; align-items: center; }
-        .justify-between { justify-content: space-between; }
-        .text-red { color: var(--dk-red); }
-        .font-bold { font-weight: 700; }
-        .rounded-lg { border-radius: 8px; }
-        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-
-        /* ================= AUTH SCREEN (LOGIN) - DIGIKALA STYLE ================= */
-        #auth-screen {
-            position: fixed; top: 0; right: 0; bottom: 0; left: 0;
-            background: white; z-index: 2000;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 25px;
-        }
-        .auth-logo { width: 120px; margin-bottom: 40px; }
-        .auth-card {
-            width: 100%; max-width: 380px;
-            border: 1px solid #e0e0e2; padding: 30px; border-radius: 12px;
-        }
-        .auth-header { font-size: 20px; font-weight: bold; margin-bottom: 25px; color: #000; }
-        .auth-input {
-            width: 100%; padding: 14px; margin-bottom: 15px;
-            border: 1px solid #dcdcdc; border-radius: 8px; background: #f9f9f9;
-            font-size: 14px; outline: none; transition: 0.3s;
-        }
-        .auth-input:focus { border-color: var(--dk-red); background: white; }
-        
-        .btn-primary {
-            width: 100%; background: var(--dk-red); color: white;
-            padding: 14px; border: none; border-radius: 8px;
-            font-size: 15px; font-weight: bold; cursor: pointer; margin-bottom: 10px;
-        }
-        .btn-link { 
-            width: 100%; background: none; color: var(--dk-red); border: none; 
-            padding: 10px; font-size: 14px; cursor: pointer; font-weight: 500;
-        }
-        .auth-note { font-size: 11px; color: #888; margin-top: 20px; line-height: 1.6; text-align: center; }
-
-        /* ================= MAIN APP HEADER - DIGIKALA STYLE ================= */
-        .app-header-main {
-            background: var(--white);
-            padding: 10px 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-            position: sticky; top: 0; z-index: 500;
-        }
-        .top-row { margin-bottom: 10px; }
-        .logo-text { font-size: 20px; font-weight: 900; color: var(--dk-red); margin-left: 10px; }
-        
-        .address-box {
-            display: flex; align-items: center; color: var(--text-light); font-size: 11px;
-            cursor: pointer;
-        }
-        .address-box i { font-size: 18px; margin-left: 5px; }
-
-        .search-row { display: flex; align-items: center; }
-        .search-box {
-            flex: 1; background: var(--dk-bg); border-radius: 8px; padding: 0 10px;
-            height: 40px; display: flex; align-items: center; margin-left: 10px;
-        }
-        .search-box input {
-            border: none; background: transparent; width: 100%; outline: none;
-            font-size: 13px; color: #555; margin-right: 8px;
-        }
-
-        .icon-btn-group {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-light);
+            min-height: 100vh;
             display: flex;
-            align-items: center;
-        }
-        .icon-btn-group button {
-            background: none; border: none; color: var(--text-main); font-size: 24px; cursor: pointer;
-            margin-right: 15px; position: relative;
+            flex-direction: column;
         }
 
-        /* ================= AMAZING OFFER - DIGIKALA STYLE ================= */
-        .amazing-zone { background: var(--dk-red); padding: 15px 0 20px 0; margin-top: 20px; }
-        .amazing-top { display: flex; justify-content: space-between; padding: 0 15px 15px; align-items: center; }
-        .amazing-logo { width: 80px; } /* Assuming you have a Koopran Kala amazing logo */
+        /* Utility classes for debate sides */
+        .side-a-bg { background-color: rgba(14, 165, 233, 0.1); border-color: var(--color-side-a); }
+        .side-b-bg { background-color: rgba(244, 63, 94, 0.1); border-color: var(--color-side-b); }
+        .side-a-text { color: var(--color-side-a); }
+        .side-b-text { color: var(--color-side-b); }
         
-        .products-scroll {
-            display: flex; overflow-x: auto; padding: 0 15px;
-        }
-        .products-scroll::-webkit-scrollbar { display: none; }
-        
-        .prod-card {
-            background: white; min-width: 150px; margin-left: 10px; border-radius: 10px;
-            padding: 12px; display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        }
-        .prod-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 10px; }
-        .prod-title { font-size: 12px; text-align: right; height: 32px; overflow: hidden; color: #444; margin-bottom: 5px; width: 100%; }
-        .price-row { display: flex; justify-content: space-between; width: 100%; align-items: center; margin-top: 5px; }
-        .prod-price { font-weight: bold; font-size: 15px; color: #333; }
-        .old-price { font-size: 11px; color: #a1a3a8; text-decoration: line-through; }
-        .discount-badge { background: var(--dk-red); color: white; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; }
-        .add-to-cart { 
-            border: 1px solid #ef394e; color: #ef394e; background: white;
-            width: 100%; padding: 8px; border-radius: 8px; margin-top: 10px; font-size: 12px; font-weight: bold;
-            cursor: pointer;
+        .card {
+            background-color: var(--color-bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         
-        /* ================= BANNER ================= */
-        .banner-wrap { padding: 15px; }
-        .main-banner {
-            background: linear-gradient(135deg, #1f2937, #4b5563);
-            border-radius: 16px; height: 150px; position: relative; overflow: hidden;
-            display: flex; align-items: center; justify-content: space-around;
-            color: white; padding: 0 20px;
+        /* Loading animation for a sleek look */
+        .loading-dots span {
+            animation: bounce 0.6s infinite alternate;
         }
-        .banner-content { z-index: 2; }
-        .banner-content h3 { font-size: 18px; margin-bottom: 5px; }
-        .banner-content p { font-size: 12px; }
-        .banner-image { position: absolute; right: 0; bottom: 0; width: 150px; opacity: 0.8; }
-
-        /* ================= BOTTOM NAV ================= */
-        .bottom-bar {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: white; height: 60px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-            display: flex; justify-content: space-around; align-items: center; z-index: 900;
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            to { transform: translateY(-8px); opacity: 0.7; }
         }
-        .nav-btn { display: flex; flex-direction: column; align-items: center; color: #81858b; font-size: 10px; }
-        .nav-btn i { font-size: 24px; margin-bottom: 4px; }
-        .nav-btn.active { color: var(--text-main); }
         
-        .badge-count {
-            position: absolute; top: -5px; right: -5px; 
-            background: var(--dk-red); color: white; font-size: 10px; 
-            width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+        /* Ensure inputs and buttons match the dark theme */
+        .input-style {
+            background-color: #334155; /* Slate 700 */
+            border: 1px solid #475569; /* Slate 600 */
+            color: var(--color-text-light);
         }
 
-        /* ================= CART MODAL ================= */
-        #cart-modal {
-            position: fixed; bottom: -100%; left: 0; right: 0; height: 90vh;
-            background: white; border-top-left-radius: 20px; border-top-right-radius: 20px;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.2); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 1000; padding: 20px; display: flex; flex-direction: column;
-        }
-        #cart-modal.show { bottom: 0; }
-        .cart-modal-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; }
-        .cart-items-container { flex: 1; overflow-y: auto; padding: 0 10px; }
-        .cart-item-row { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .cart-footer { padding: 15px; border-top: 1px solid #eee; }
-        .pay-btn {
-            width: 100%; background: var(--dk-red); color: white;
-            padding: 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 16px;
-        }
+        /* Scrollbar styling for a better look on dark theme */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: var(--color-bg-secondary); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }
         
-        /* Message Box */
-        #message-box {
-            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: white; padding: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            z-index: 3000; max-width: 300px; text-align: center;
-        }
     </style>
 </head>
-<body>
+<body class="p-4 md:p-8">
 
-    <!-- MESSAGE/TOAST BOX -->
-    <div id="message-box" class="hidden">
-        <div id="message-text"></div>
-        <button onclick="document.getElementById('message-box').classList.add('hidden')" style="background:var(--dk-red); color:white; border:none; padding:8px 15px; border-radius:6px; margin-top:15px; cursor:pointer;">باشه</button>
-    </div>
+    <div class="max-w-6xl mx-auto w-full">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">
+                <span class="side-a-text">مناظره</span> <span class="side-b-text">آزاد</span>
+            </h1>
+            <p class="text-xl text-slate-400">یک بحث آتشین در جریان است. نظر خود را ثبت کنید!</p>
+            <p id="user-info" class="text-sm mt-2 text-slate-500">
+                <!-- User ID will be injected here -->
+            </p>
+        </header>
 
-    <!-- AUTH SCREEN -->
-    <div id="auth-screen">
-        <div class="logo-text">Koopran Kala</div>
-        <div class="auth-card">
-            <div class="auth-header">ورود | ثبت‌نام</div>
-            <input type="email" id="email" class="auth-input" placeholder="ایمیل (مثلا: test@gmail.com)">
-            <input type="password" id="password" class="auth-input" placeholder="رمز عبور">
+        <!-- Main Debate Layout -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
-            <button class="btn-primary" onclick="window.tryLogin()">ورود</button>
-            <button class="btn-link" onclick="window.tryRegister()">ثبت‌نام در Koopran Kala</button>
+            <!-- Column 1: Argument Submission -->
+            <div class="lg:col-span-1">
+                <div class="card p-6 rounded-xl h-full flex flex-col">
+                    <h2 class="text-2xl font-bold mb-4 text-white border-b border-slate-700 pb-2">ثبت دیدگاه جدید</h2>
+                    
+                    <textarea id="argument-input" rows="4" class="input-style w-full rounded-lg p-3 mb-4 placeholder-slate-400 focus:ring-sky-500 focus:border-sky-500 resize-none" placeholder="نظرتان را اینجا بنویسید (حداکثر ۲۰۰ کاراکتر)..."></textarea>
+                    
+                    <div class="flex flex-col space-y-3 mb-4">
+                        <label class="block font-medium text-lg">موضع شما:</label>
+                        <div class="flex space-x-4 space-x-reverse justify-around">
+                            <button id="side-a-btn" class="flex-1 px-4 py-2 font-bold rounded-lg transition-all border-2 border-transparent side-a-bg hover:bg-sky-500/30">
+                                موافق (تیم آبی)
+                            </button>
+                            <button id="side-b-btn" class="flex-1 px-4 py-2 font-bold rounded-lg transition-all border-2 border-transparent side-b-bg hover:bg-rose-500/30">
+                                مخالف (تیم قرمز)
+                            </button>
+                        </div>
+                        <p id="side-selection-error" class="text-red-400 text-sm hidden">لطفا یکی از طرفین را انتخاب کنید.</p>
+                    </div>
 
-            <p class="auth-note">با ورود یا ثبت نام، شما شرایط و قوانین استفاده از سرویس های Koopran Kala را می‌پذیرید.</p>
-            <div id="auth-error" style="color:var(--dk-red); font-size:12px; margin-top:10px; text-align:center;"></div>
-        </div>
-    </div>
-
-    <!-- MAIN APP -->
-    <div id="app-content" class="hidden">
-        
-        <!-- HEADER -->
-        <div class="app-header-main">
-            <div class="flex justify-between top-row">
-                <div class="flex">
-                    <span class="logo-text">Koopran Kala</span>
-                </div>
-                <div class="address-box">
-                    <i class="material-icons">location_on</i>
-                    <span>لطفاً شهر خود را انتخاب کنید</span>
-                </div>
-            </div>
-
-            <div class="search-row">
-                <div class="search-box">
-                    <i class="material-icons" style="color:#a1a3a8; font-size:20px;">search</i>
-                    <input type="text" placeholder="جستجو در هزاران محصول Koopran Kala">
-                </div>
-                <div class="icon-btn-group">
-                    <button>
-                        <i class="material-icons" style="font-size:20px;">account_circle</i>
+                    <button id="submit-btn" class="w-full bg-slate-700 text-white font-black py-3 rounded-xl hover:bg-slate-600 transition-colors shadow-lg shadow-slate-900/50" disabled>
+                        <span id="submit-text">برای ارسال، موضع و متن را وارد کنید</span>
                     </button>
-                    <div style="width: 1px; height: 25px; background: #eee;"></div>
-                    <button onclick="window.toggleCart()">
-                        <i class="material-icons" style="font-size:20px;">shopping_cart</i>
-                        <span class="badge-count" id="cart-count">0</span>
-                    </button>
+                    <div id="error-message" class="mt-4 text-red-400 text-sm hidden"></div>
                 </div>
             </div>
-        </div>
+
+            <!-- Column 2: Live Arguments Feed -->
+            <div class="lg:col-span-2">
+                <div class="card p-6 rounded-xl flex flex-col h-full">
+                    <h2 class="text-2xl font-bold mb-4 text-white border-b border-slate-700 pb-2">بحث‌های زنده</h2>
+                    <div id="loading-indicator" class="text-center p-8">
+                        <div class="loading-dots flex justify-center space-x-1 space-x-reverse text-4xl">
+                            <span class="text-slate-500">.</span>
+                            <span class="text-slate-500">.</span>
+                            <span class="text-slate-500">.</span>
+                        </div>
+                        <p class="text-slate-400 mt-2">در حال بارگذاری مناظره...</p>
+                    </div>
+                    
+                    <!-- Real-time list of arguments -->
+                    <div id="arguments-list" class="flex-1 space-y-4 custom-scrollbar overflow-y-auto max-h-[70vh]">
+                        <!-- Arguments will be dynamically injected here -->
+                    </div>
+
+                </div>
+            </div>
+            
+        </main>
         
-        <!-- BANNER -->
-        <div class="banner-wrap">
-            <div class="main-banner">
-                <div class="banner-content">
-                    <h3>فروش ویژه محصولات دیجیتال</h3>
-                    <p>با ۲۰٪ تخفیف و ارسال رایگان</p>
-                    <button class="btn-primary" style="width: auto; padding: 8px 15px; margin-top: 15px; font-size: 12px;">مشاهده</button>
-                </div>
-                <!-- Placeholder Image for product style -->
-                <img src="https://cdn-icons-png.flaticon.com/512/8204/8204648.png" alt="Product" class="banner-image">
-            </div>
-        </div>
-
-        <!-- AMAZING -->
-        <div class="amazing-zone">
-            <div class="amazing-top">
-                <img src="https://www.digikala.com/statics/img/svg/amazing-typo.svg" class="amazing-logo">
-                <div style="color:white; font-weight:bold; font-size:14px;">05 : 33 : 12</div>
-            </div>
-            <div class="products-scroll" id="products-list">
-                <!-- Products Injected via JS -->
-            </div>
-        </div>
-
+        <!-- Footer (For the App ID display) -->
+        <footer class="mt-8 p-4 text-center text-slate-500 text-xs border-t border-slate-800">
+            <p>شناسه اپلیکیشن (برای اتصال به دیتابیس): <span id="app-id-display" class="font-mono text-slate-400"></span></p>
+        </footer>
     </div>
 
-    <!-- CART MODAL -->
-    <div id="cart-modal" class="cart-modal">
-        <div class="drag-handle"></div>
-        <div class="cart-modal-header">
-            <span>سبد خرید شما (<span id="cart-item-count-modal">0</span> کالا)</span>
-            <span onclick="window.toggleCart()" class="text-red" style="cursor: pointer;">بستن ✕</span>
-        </div>
-        <div class="cart-items-container" id="cart-items-container">
-            <!-- Cart Items -->
-        </div>
-        <div class="cart-footer">
-            <div class="flex justify-between" style="margin-bottom: 15px;">
-                <span>جمع کل خرید:</span>
-                <span class="font-bold prod-price" id="total-price">۰ تومان</span>
-            </div>
-            <button class="pay-btn" onclick="window.submitOrder()">تکمیل اطلاعات ارسال و پرداخت</button>
-        </div>
-    </div>
 
-    <!-- BOTTOM NAV -->
-    <div class="bottom-bar">
-        <div class="nav-btn active">
-            <i class="material-icons">home</i>
-            <span>خانه</span>
-        </div>
-        <div class="nav-btn">
-            <i class="material-icons">category</i>
-            <span>دسته‌بندی</span>
-        </div>
-        <div class="nav-btn" onclick="window.toggleCart()">
-            <div style="position: relative;">
-                <i class="material-icons">shopping_cart</i>
-            </div>
-            <span>سبد خرید</span>
-        </div>
-        <div class="nav-btn">
-            <i class="material-icons">person</i>
-            <span>پروفایل</span>
-        </div>
-    </div>
-
-    <!-- FIREBASE SDK -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, setLogLevel, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // ************** CONFIGURATION **************
+        // IMPORTANT: Global variables provided by the Canvas environment
         const firebaseConfig = {
             apiKey: "AIzaSyAxchyTNviRo9Fu0B8ar_wpWeIisdYfolI",
             authDomain: "chat-c92db.firebaseapp.com",
@@ -332,210 +156,297 @@
             appId: "1:1001733156664:web:37601df09baa29cef01bcd",
             measurementId: "G-T1FG1BW244"
         };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        // Use fallbacks for environment variables (crucial for localhost)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-        // --- STATE ---
-        let currentUser = null;
-        let cart = [];
+        // Firebase Service Instances
+        let app, db, auth;
+        let userId = null;
+        let isAuthReady = false;
+        let selectedSide = null;
+        const ARGUMENT_MAX_LENGTH = 200;
         
-        // --- MOCK PRODUCTS ---
-        const products = [
-            { id: 1, name: "لپتاپ گیمینگ قدرتمند Core i9", price: 90000000, oldPrice: 100000000, discount: 10, img: "https://cdn-icons-png.flaticon.com/512/428/428001.png" },
-            { id: 2, name: "هدفون نویز کنسلینگ سونی 2024", price: 3500000, oldPrice: 4000000, discount: 12, img: "https://cdn-icons-png.flaticon.com/512/27/27105.png" },
-            { id: 3, name: "ساعت هوشمند اپل سری 9", price: 8000000, oldPrice: 9500000, discount: 15, img: "https://cdn-icons-png.flaticon.com/512/3661/3661391.png" },
-            { id: 4, name: "تبلت سامسونگ قلم‌دار", price: 15000000, oldPrice: 18000000, discount: 16, img: "https://cdn-icons-png.flaticon.com/512/5026/5026939.png" },
-        ];
-        
-        // --- UI UTILITY ---
-        function showMessage(message) {
-            document.getElementById('message-text').innerText = message;
-            document.getElementById('message-box').classList.remove('hidden');
+        // DOM Elements
+        const argumentInput = document.getElementById('argument-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const sideABtn = document.getElementById('side-a-btn');
+        const sideBBtn = document.getElementById('side-b-btn');
+        const argumentsList = document.getElementById('arguments-list');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const userInfoDisplay = document.getElementById('user-info');
+        const appIdDisplay = document.getElementById('app-id-display');
+        const sideSelectionError = document.getElementById('side-selection-error');
+        const errorMessage = document.getElementById('error-message');
+
+        // --- Utility Functions ---
+
+        /**
+         * Converts Firestore Timestamp to a readable Persian time string.
+         * @param {object} timestamp - The Firestore Timestamp object.
+         * @returns {string} The formatted date/time string.
+         */
+        function formatTimestamp(timestamp) {
+            if (!timestamp || !timestamp.toDate) return 'لحظاتی پیش';
+            const date = timestamp.toDate();
+            // Use Persian locale for formatting
+            const options = { hour: '2-digit', minute: '2-digit', year: 'numeric', month: 'short', day: 'numeric', hour12: false };
+            return date.toLocaleTimeString('fa-IR', options);
         }
 
-        function handleAuthError(error) {
-            let errorMessage = "خطای ناشناخته در فایربیس.";
-            switch (error.code) {
-                case 'auth/invalid-email':
-                    errorMessage = "فرمت ایمیل نامعتبر است.";
-                    break;
-                case 'auth/user-not-found':
-                case 'auth/wrong-password':
-                case 'auth/invalid-credential':
-                    errorMessage = "ایمیل یا رمز عبور اشتباه است.";
-                    break;
-                case 'auth/email-already-in-use':
-                    errorMessage = "این ایمیل قبلاً ثبت‌نام شده است. لطفاً وارد شوید.";
-                    break;
-                case 'auth/weak-password':
-                    errorMessage = "رمز عبور باید حداقل ۶ کاراکتر باشد.";
-                    break;
-                default:
-                    errorMessage = "خطا: " + error.message;
-            }
-            document.getElementById('auth-error').innerText = errorMessage;
-            console.error(error);
-        }
-
-        // --- AUTH LOGIC ---
-        window.tryLogin = async () => {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            document.getElementById('auth-error').innerText = ''; // Clear previous errors
+        /**
+         * Updates the state of the submit button and UI based on input and side selection.
+         */
+        function updateSubmitButtonState() {
+            const argumentText = argumentInput.value.trim();
+            const isValid = argumentText.length > 0 && argumentText.length <= ARGUMENT_MAX_LENGTH && selectedSide !== null;
             
-            if (!email || !password) {
-                document.getElementById('auth-error').innerText = "لطفا ایمیل و رمز را وارد کنید.";
-                return;
-            }
-
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-            } catch (error) {
-                handleAuthError(error);
-            }
-        };
-
-        window.tryRegister = async () => {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            document.getElementById('auth-error').innerText = ''; // Clear previous errors
+            submitBtn.disabled = !isValid;
             
-            if (!email || !password) {
-                document.getElementById('auth-error').innerText = "لطفا ایمیل و رمز را وارد کنید.";
-                return;
-            }
-
-            try {
-                await createUserWithEmailAndPassword(auth, email, password);
-                showMessage("ثبت نام موفق! حالا وارد شدید.");
-            } catch (error) {
-                handleAuthError(error);
-            }
-        };
-
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                document.getElementById('auth-screen').classList.add('hidden');
-                document.getElementById('app-content').classList.remove('hidden');
-                console.log("User logged in:", user.uid);
+            if (!argumentText) {
+                submitText.textContent = 'نظرتان را بنویسید';
+            } else if (!selectedSide) {
+                submitText.textContent = 'موضع (موافق/مخالف) را انتخاب کنید';
+            } else if (argumentText.length > ARGUMENT_MAX_LENGTH) {
+                submitText.textContent = 'متن بسیار طولانی است!';
+                submitBtn.disabled = true;
             } else {
-                currentUser = null;
-                document.getElementById('auth-screen').classList.remove('hidden');
-                document.getElementById('app-content').classList.add('hidden');
-                console.log("User logged out");
+                submitText.textContent = `ارسال به عنوان ${selectedSide === 'pro' ? 'موافق' : 'مخالف'}`;
             }
-        });
 
-        // --- APP LOGIC ---
-        
-        // Render Products
-        const prodContainer = document.getElementById('products-list');
-        products.forEach(p => {
-            const card = document.createElement('div');
-            card.className = 'prod-card';
-            card.innerHTML = `
-                <img src="${p.img}" class="prod-img">
-                <div class="prod-title">${p.name}</div>
-                <div class="price-row">
-                    <span class="discount-badge">${p.discount}%</span>
-                    <span class="old-price">${p.oldPrice.toLocaleString()}</span>
-                </div>
-                <div class="price-row">
-                    <span class="prod-price">${p.price.toLocaleString()}</span>
-                    <span>تومان</span>
-                </div>
-                <button class="add-to-cart" onclick="window.addToCart(${p.id})">افزودن به سبد</button>
-            `;
-            prodContainer.appendChild(card);
-        });
-
-        // Cart Functions
-        window.addToCart = (id) => {
-            const product = products.find(p => p.id === id);
-            cart.push(product);
-            updateCartUI();
-            showMessage(`محصول ${product.name} به سبد اضافه شد.`);
-        };
-
-        function updateCartUI() {
-            document.getElementById('cart-count').innerText = cart.length;
-            document.getElementById('cart-item-count-modal').innerText = cart.length;
-            
-            const cartContainer = document.getElementById('cart-items-container');
-            cartContainer.innerHTML = '';
-            
-            let total = 0;
-            if (cart.length === 0) {
-                cartContainer.innerHTML = '<div style="text-align:center; color:#81858b; margin-top:50px;">سبد خرید شما خالی است.</div>';
+            // Apply hover style when enabled
+            if (isValid) {
+                submitBtn.classList.add('bg-sky-500', 'hover:bg-sky-600', 'shadow-sky-900/50');
+                submitBtn.classList.remove('bg-slate-700', 'hover:bg-slate-600');
             } else {
-                cart.forEach((item, index) => {
-                    total += item.price;
-                    const row = document.createElement('div');
-                    row.className = 'cart-item-row';
-                    row.innerHTML = `
-                        <img src="${item.img}" style="width:40px; height:40px; margin-left:15px; border-radius: 6px;">
-                        <div style="flex:1;">
-                            <div style="font-size:13px; font-weight:bold; color:var(--text-main);">${item.name}</div>
-                            <div style="font-size:12px; color:var(--dk-red);">${item.price.toLocaleString()} تومان</div>
-                        </div>
-                        <button onclick="window.removeFromCart(${index})" style="color:var(--text-light); border:none; background:none; font-size: 18px; cursor: pointer;">✕</button>
-                    `;
-                    cartContainer.appendChild(row);
-                });
+                submitBtn.classList.remove('bg-sky-500', 'hover:bg-sky-600', 'shadow-sky-900/50');
+                submitBtn.classList.add('bg-slate-700', 'hover:bg-slate-600');
             }
-            
-            document.getElementById('total-price').innerText = total.toLocaleString() + " تومان";
-        }
-
-        window.removeFromCart = (index) => {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-
-        window.toggleCart = () => {
-            document.getElementById('cart-modal').classList.toggle('show');
         }
         
-        // Initial cart load
-        updateCartUI();
-
-
-        // --- SUBMIT ORDER (REAL FIREBASE) ---
-        window.submitOrder = async () => {
-            if (!currentUser) return showMessage('لطفاً ابتدا وارد حساب کاربری خود شوید.');
-            if (cart.length === 0) return showMessage('سبد خرید خالی است!');
+        /**
+         * Handles the selection of the debate side.
+         * @param {string} side - 'pro' or 'con'.
+         */
+        function selectSide(side) {
+            selectedSide = side;
             
-            const btn = document.querySelector('.pay-btn');
-            btn.innerText = 'در حال ثبت سفارش...';
-            btn.disabled = true;
+            // Clear all active classes
+            sideABtn.classList.remove('border-sky-500');
+            sideBBtn.classList.remove('border-rose-500');
 
-            const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+            // Apply active class to the selected button
+            if (side === 'pro') {
+                sideABtn.classList.add('border-sky-500');
+                sideSelectionError.classList.add('hidden');
+            } else if (side === 'con') {
+                sideBBtn.classList.add('border-rose-500');
+                sideSelectionError.classList.add('hidden');
+            }
 
+            updateSubmitButtonState();
+        }
+
+        // --- Firebase Initialization and Auth ---
+
+        async function initializeFirebase() {
             try {
-                await addDoc(collection(db, "orders"), {
-                    userId: currentUser.uid,
-                    userEmail: currentUser.email,
-                    items: cart.map(item => ({ name: item.name, price: item.price })), // Simplify cart data for database
-                    totalAmount: totalAmount,
-                    status: 'pending', // وضعیت اولیه: در انتظار بررسی
-                    createdAt: serverTimestamp()
-                });
+                // IMPORTANT: Enable debug logging for easier troubleshooting on localhost
+                setLogLevel('debug'); 
                 
-                showMessage('سفارش شما با موفقیت ثبت شد و در انتظار بررسی است!');
-                cart = [];
-                updateCartUI();
-                window.toggleCart();
-            } catch (e) {
-                showMessage('خطا در ثبت سفارش: ' + e.message);
-            } finally {
-                btn.innerText = 'تکمیل اطلاعات ارسال و پرداخت';
-                btn.disabled = false;
-            }
-        };
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                appIdDisplay.textContent = appId;
+                
+                // 1. Authentication Listener and Logic
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        // User is signed in
+                        userId = user.uid;
+                        isAuthReady = true;
+                        
+                        // IMPORTANT: Display the complete userId
+                        userInfoDisplay.innerHTML = `شناسه کاربری شما: <span class="font-mono text-slate-300">${userId}</span> (این شناسه برای اتصال دیگران به شما نمایش داده می‌شود)`;
 
+                        // Start listening to the debate once authenticated
+                        setupRealtimeDebateListener();
+
+                    } else if (!auth.currentUser) {
+                        // Attempt initial sign-in if no user is present
+                        try {
+                            if (initialAuthToken) {
+                                // Attempt custom token sign-in (used in the Canvas environment)
+                                await signInWithCustomToken(auth, initialAuthToken);
+                                console.log("Signed in with Custom Token.");
+                            } else {
+                                // Fallback for localhost or when no token is available
+                                await signInAnonymously(auth);
+                                console.log("Signed in Anonymously.");
+                            }
+                        } catch (error) {
+                            // If custom token fails, attempt anonymous sign-in as a last resort
+                            if (error.code === 'auth/custom-token-mismatch' || error.code === 'auth/invalid-custom-token') {
+                                console.warn("Custom token failed, attempting anonymous sign-in.", error.code);
+                                await signInAnonymously(auth);
+                            } else {
+                                console.error("Authentication failed unexpectedly:", error);
+                                errorMessage.textContent = "خطای احراز هویت: " + error.message;
+                                errorMessage.classList.remove('hidden');
+                            }
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+                errorMessage.textContent = "خطا در اتصال به فایربیس: " + error.message;
+                errorMessage.classList.remove('hidden');
+            }
+        }
+
+        // --- Firestore Operations ---
+
+        /**
+         * Submits a new argument to the Firestore debate collection.
+         */
+        async function submitArgument() {
+            const argumentText = argumentInput.value.trim();
+
+            if (!isAuthReady || !userId) {
+                errorMessage.textContent = "هنوز اتصال برقرار نشده است. لطفا صبر کنید.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            // Check if db is initialized, important for robustness on localhost setup issues
+            if (!db) {
+                errorMessage.textContent = "دیتابیس فایربیس فعال نیست. اتصال را بررسی کنید.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            if (!selectedSide) {
+                sideSelectionError.classList.remove('hidden');
+                return;
+            }
+
+            if (argumentText.length === 0 || argumentText.length > ARGUMENT_MAX_LENGTH) {
+                errorMessage.textContent = `طول متن باید بین ۱ تا ${ARGUMENT_MAX_LENGTH} کاراکتر باشد.`;
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitText.textContent = 'درحال ارسال...';
+            errorMessage.classList.add('hidden');
+
+            try {
+                // Define the collection path for public shared data
+                const debateCollectionRef = collection(db, `artifacts/${appId}/public/data/debate_arguments`);
+
+                await addDoc(debateCollectionRef, {
+                    text: argumentText,
+                    side: selectedSide, // 'pro' or 'con'
+                    userId: userId,
+                    timestamp: serverTimestamp(),
+                });
+
+                // Clear input and reset state after successful submission
+                argumentInput.value = '';
+                // Keep side selected for easier multiple submissions
+                sideSelectionError.classList.add('hidden');
+                updateSubmitButtonState();
+                
+            } catch (error) {
+                console.error("Error submitting argument:", error);
+                errorMessage.textContent = "خطا در ارسال دیدگاه: " + error.message;
+                errorMessage.classList.remove('hidden');
+            } finally {
+                // Reset button state regardless of success/failure
+                updateSubmitButtonState();
+            }
+        }
+
+        /**
+         * Sets up a real-time listener for the debate arguments.
+         */
+        function setupRealtimeDebateListener() {
+            if (!db || !isAuthReady) return;
+
+            // Define the collection path
+            const debateCollectionRef = collection(db, `artifacts/${appId}/public/data/debate_arguments`);
+            
+            // Create a query to get the 20 most recent arguments, ordered by timestamp (descending)
+            const q = query(debateCollectionRef, orderBy('timestamp', 'desc'), limit(20));
+
+            // Set up the real-time listener (onSnapshot)
+            onSnapshot(q, (snapshot) => {
+                loadingIndicator.classList.add('hidden');
+                argumentsList.innerHTML = ''; // Clear current list
+
+                if (snapshot.empty) {
+                    argumentsList.innerHTML = '<p class="text-center text-slate-400 p-8">هنوز هیچ دیدگاهی ثبت نشده است. اولین نفر باشید!</p>';
+                    return;
+                }
+
+                snapshot.docs.forEach(doc => {
+                    const arg = doc.data();
+                    const isPro = arg.side === 'pro';
+                    
+                    // Determine styling based on the side
+                    const sideColor = isPro ? 'var(--color-side-a)' : 'var(--color-side-b)';
+                    const cardClasses = isPro ? 'side-a-bg border-r-4 border-l-0' : 'side-b-bg border-l-4 border-r-0';
+                    const icon = isPro ? '👍' : '👎';
+                    const sideLabel = isPro ? 'موافق' : 'مخالف';
+
+                    // Determine if the argument is from the current user
+                    const isCurrentUser = arg.userId === userId;
+                    const userLabel = isCurrentUser ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-700/50">شما</span>' : '';
+                    
+                    const argumentElement = document.createElement('div');
+                    argumentElement.className = `card p-4 rounded-xl shadow-lg ${cardClasses} transition-all duration-300 transform hover:scale-[1.01]`;
+                    
+                    argumentElement.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-lg font-extrabold" style="color: ${sideColor};">${icon} ${sideLabel}</span>
+                            <div class="text-xs text-slate-400 text-left">
+                                ${formatTimestamp(arg.timestamp)}
+                            </div>
+                        </div>
+                        <p class="text-base text-slate-100 mb-3 whitespace-pre-wrap">${arg.text}</p>
+                        <div class="flex justify-between items-center border-t border-slate-700 pt-2">
+                            <span class="text-xs text-slate-500 font-mono">
+                                ${arg.userId ? arg.userId : 'ناشناس'}
+                            </span>
+                            ${userLabel}
+                        </div>
+                    `;
+                    argumentsList.appendChild(argumentElement);
+                });
+
+            }, (error) => {
+                console.error("Error listening to arguments:", error);
+                loadingIndicator.classList.add('hidden');
+                argumentsList.innerHTML = '<p class="text-center text-red-400 p-8">خطا در دریافت اطلاعات زنده.</p>';
+            });
+        }
+
+        // --- Event Listeners ---
+        
+        // Initial setup on window load
+        window.onload = initializeFirebase;
+
+        // Input and side change handlers
+        argumentInput.addEventListener('input', updateSubmitButtonState);
+        sideABtn.addEventListener('click', () => selectSide('pro'));
+        sideBBtn.addEventListener('click', () => selectSide('con'));
+        submitBtn.addEventListener('click', submitArgument);
+
+        // Initial check for button state
+        updateSubmitButtonState();
+        
     </script>
 </body>
 </html>
